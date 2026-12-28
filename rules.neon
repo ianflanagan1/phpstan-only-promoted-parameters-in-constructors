@@ -1,0 +1,5 @@
+services:
+    -
+        class: IanFlanagan\PhpstanRules\OnlyPromotedParametersInConstructors\OnlyPromotedParametersInConstructorsRule
+        tags:
+            - phpstan.rules.rule
