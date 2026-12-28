@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- bootstrap: loads the rule's classes before any test, so Infection's mutants of them are the ones that run (see tests/bootstrap.php) -->
+<!-- Every issue PHPUnit reports fails the run, except a skipped test: one whose fixture needs a newer PHP is skipped on the older versions CI also runs -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="tests/bootstrap.php"
          colors="true"
+         beStrictAboutOutputDuringTests="true"
+         displayDetailsOnAllIssues="true"
          failOnDeprecation="true"
+         failOnEmptyTestSuite="true"
+         failOnIncomplete="true"
          failOnNotice="true"
+         failOnPhpunitDeprecation="true"
+         failOnPhpunitNotice="true"
+         failOnPhpunitWarning="true"
+         failOnRisky="true"
          failOnWarning="true">
     <php>
         <!-- RuleTestCase builds PHPStan's DI container in-process and needs more than PHP's default -->
